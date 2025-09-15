@@ -1,0 +1,265 @@
+/* VoiceCord Theme Variations */
+
+/* Discord Classic Theme (Default) */
+.discord-classic {
+  --bg-primary: #36393f;
+  --bg-secondary: #2f3136;
+  --bg-tertiary: #202225;
+  --bg-accent: #5865f2;
+  --text-primary: #dcddde;
+  --text-secondary: #b9bbbe;
+  --text-muted: #8e9297;
+  --text-link: #00aff4;
+  --border-color: #202225;
+  --success-color: #3ba55c;
+  --error-color: #ed4245;
+  --warning-color: #faa61a;
+}
+
+/* Dark Blue Theme */
+.dark-blue {
+  --bg-primary: #1e2124;
+  --bg-secondary: #282b30;
+  --bg-tertiary: #36393e;
+  --bg-accent: #7289da;
+  --text-primary: #ffffff;
+  --text-secondary: #dcddde;
+  --text-muted: #99aab5;
+  --text-link: #7289da;
+  --border-color: #2c2f33;
+  --success-color: #43b581;
+  --error-color: #f04747;
+  --warning-color: #faa61a;
+}
+
+/* Light Theme */
+.light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f6f6f6;
+  --bg-tertiary: #e3e5e8;
+  --bg-accent: #5865f2;
+  --text-primary: #2e3338;
+  --text-secondary: #4f5660;
+  --text-muted: #747f8d;
+  --text-link: #00aff4;
+  --border-color: #e3e5e8;
+  --success-color: #3ba55c;
+  --error-color: #ed4245;
+  --warning-color: #faa61a;
+}
+
+/* Apply theme variables */
+body.light {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.light .server-sidebar {
+  background: var(--bg-tertiary);
+}
+
+.light .channel-sidebar {
+  background: var(--bg-secondary);
+}
+
+.light .main-content {
+  background: var(--bg-primary);
+}
+
+.light .server-header {
+  border-bottom-color: var(--border-color);
+}
+
+.light .chat-header {
+  border-bottom-color: var(--border-color);
+}
+
+.light .server-icon {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.light .server-icon:hover {
+  background: var(--bg-accent);
+  color: #ffffff;
+}
+
+.light .channel-item {
+  color: var(--text-muted);
+}
+
+.light .channel-item:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.light .channel-item.active {
+  background: var(--bg-accent);
+  color: #ffffff;
+}
+
+.light .user-panel {
+  background: var(--bg-tertiary);
+}
+
+.light .username {
+  color: var(--text-primary);
+}
+
+.light .user-status {
+  color: var(--text-secondary);
+}
+
+.light .control-btn {
+  color: var(--text-muted);
+}
+
+.light .control-btn:hover {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.light .channel-icon {
+  color: var(--text-muted);
+}
+
+.light .chat-header h3 {
+  color: var(--text-primary);
+}
+
+.light .channel-description {
+  color: var(--text-muted);
+}
+
+.light .chat-action-btn {
+  color: var(--text-muted);
+}
+
+.light .chat-action-btn:hover {
+  color: var(--text-primary);
+}
+
+.light .search-input {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.light .search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.light .message-author {
+  color: var(--text-primary);
+}
+
+.light .message-timestamp {
+  color: var(--text-muted);
+}
+
+.light .message-text {
+  color: var(--text-primary);
+}
+
+.light .message-input-container {
+  background: var(--bg-secondary);
+}
+
+.light .message-input {
+  color: var(--text-primary);
+}
+
+.light .message-input::placeholder {
+  color: var(--text-muted);
+}
+
+.light .attach-btn,
+.light .send-btn {
+  color: var(--text-muted);
+}
+
+.light .attach-btn:hover,
+.light .send-btn:hover {
+  color: var(--text-primary);
+}
+
+.light .toast {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.light .toast-close {
+  color: var(--text-muted);
+}
+
+.light .toast-close:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+/* Theme transition animations */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.server-sidebar,
+.channel-sidebar,
+.main-content,
+.user-panel {
+  transition: background-color 0.3s ease;
+}
+
+/* Accent color variations */
+.accent-blurple {
+  --bg-accent: #5865f2;
+}
+
+.accent-green {
+  --bg-accent: #57f287;
+}
+
+.accent-yellow {
+  --bg-accent: #fee75c;
+}
+
+.accent-red {
+  --bg-accent: #ed4245;
+}
+
+.accent-pink {
+  --bg-accent: #eb459e;
+}
+
+.accent-purple {
+  --bg-accent: #9c59b6;
+}
+
+/* Custom scrollbars for dark themes */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-tertiary, #202225);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted, #72767d);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary, #b9bbbe);
+}
+
+/* Light theme scrollbars */
+.light ::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}

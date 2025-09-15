@@ -1,0 +1,327 @@
+/* VoiceCord Animation Styles */
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-out;
+}
+
+/* Button hover animations */
+.server-icon,
+.control-btn,
+.chat-action-btn,
+.auth-button,
+.server-action-btn,
+.add-channel-btn {
+  transition: all 0.15s ease;
+  transform: translateZ(0);
+}
+
+.server-icon:hover {
+  transform: translateY(-1px);
+}
+
+.auth-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(88, 101, 242, 0.3);
+}
+
+.control-btn:hover,
+.chat-action-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Loading animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0,0,0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -10px, 0);
+  }
+  70% {
+    transform: translate3d(0, -5px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+/* Apply animations */
+.auth-modal {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.auth-container {
+  animation: scaleIn 0.3s ease-out;
+}
+
+.app-container {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.message {
+  animation: slideUp 0.2s ease-out;
+}
+
+.channel-item {
+  animation: slideDown 0.15s ease-out;
+}
+
+.toast {
+  animation: slideDown 0.3s ease-out;
+}
+
+.toast.hidden {
+  animation: slideUp 0.2s ease-in;
+}
+
+/* Hover animations for interactive elements */
+.channel-item:hover {
+  transform: translateX(2px);
+}
+
+.user-item:hover {
+  transform: translateX(2px);
+}
+
+.message:hover {
+  background-color: rgba(4, 4, 5, 0.07);
+}
+
+/* Loading states */
+.auth-button:disabled {
+  animation: pulse 1s infinite;
+}
+
+.loading-spinner .spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Icon animations */
+.fas, .fab {
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.control-btn:hover .fas {
+  transform: scale(1.1);
+}
+
+.server-action-btn:hover .fas,
+.chat-action-btn:hover .fas {
+  transform: scale(1.2);
+}
+
+/* Form animations */
+.form-group input:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.2);
+}
+
+/* Typing indicator animation */
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+
+.typing-indicator {
+  display: inline-block;
+}
+
+.typing-indicator span {
+  display: inline-block;
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Notification badge animation */
+@keyframes badgeBounce {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.notification-badge {
+  animation: badgeBounce 0.4s ease-out;
+}
+
+/* Online status animations */
+@keyframes statusGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 10px currentColor, 0 0 15px currentColor;
+  }
+}
+
+.user-status.online::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ba55c;
+  margin-right: 4px;
+  animation: statusGlow 2s ease-in-out infinite;
+}
+
+/* Message send animation */
+@keyframes messageSent {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.message-sent {
+  animation: messageSent 0.3s ease-out;
+}
+
+/* Theme transition animations */
+body.theme-transition * {
+  transition-duration: 0.3s !important;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.1s !important;
+    animation-duration: 0.1s !important;
+  }
+  
+  .server-icon:hover,
+  .auth-button:hover,
+  .control-btn:hover,
+  .chat-action-btn:hover {
+    transform: none;
+  }
+  
+  .channel-item:hover,
+  .user-item:hover {
+    transform: none;
+  }
+  
+  .form-group input:focus {
+    transform: none;
+  }
+}
+
+/* Focus visible for accessibility */
+.server-icon:focus-visible,
+.control-btn:focus-visible,
+.auth-button:focus-visible,
+.chat-action-btn:focus-visible,
+.channel-item:focus-visible {
+  outline: 2px solid #5865f2;
+  outline-offset: 2px;
+}
+
+/* Custom focus styles */
+input:focus-visible,
+button:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #5865f2;
+  outline-offset: 2px;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+.messages-area,
+.server-list,
+.user-list {
+  scroll-behavior: smooth;
+}
